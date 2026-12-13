@@ -1,0 +1,13 @@
+ZOEMC.ASIA • SKYBLOCK
+Bản công khai 1.0.0 dành cho máy chủ Minecraft Java
+
+1. Giải nén vào thư mục trống. Dùng Java 25 và đọc EULA của Minecraft trước khi khởi chạy. Sau khi đồng ý EULA, chạy java -Xms2G -Xmx6G -jar server.jar nogui. Máy chủ có thể tải thư viện khi khởi động.
+2. Máy chủ bật xác thực tài khoản và danh sách cho phép. Thêm tài khoản thử nghiệm bằng lệnh whitelist add <tên> từ console. Không dùng chung cơ sở dữ liệu với server đang vận hành.
+3. Cấu hình riêng dịch vụ lưu trữ, kinh tế, quyền, liên kết và cách phát resource pack. Tệp pack có trong plugins/Nexo/pack/pack.zip. Thư mục cấu hình không đồng nghĩa đã có plugin.
+4. Cài riêng các phiên bản tương thích của MMOItems, MythicMobs, Nexo, ModelEngine và AdvancedEnchantments để dùng đầy đủ các tính năng liên quan. Sau khi cài phụ thuộc, chuyển các JAR phù hợp từ optional vào plugins khi server đã dừng. Các plugin có thể cần cấu hình hoặc giấy phép riêng.
+5. Kiểm tra spawn, menu tạo đảo và tiến trình 28 bước bằng tài khoản mới trước khi mở server. Trong nhiệm vụ khinh khí cầu, rút 64 đá cuội vào túi, mở /is khinhkhicau rồi nhấp phải ô đá cuội trong đơn.
+
+Bản này có 8 map xây dựng, gồm spawn, lobby trung tâm, Dungeon, Dungeon1, SkyRootIsland, saly, test và world. Giữ hình khối và địa hình, bỏ dữ liệu đảo cá nhân, người chơi, thực thể, nội dung rương và biển. Cần thiết lập lại NPC, cơ chế dùng thực thể và các tích hợp riêng. Máy chủ có thể sinh thêm địa hình bên ngoài vùng được đóng gói.
+
+Bộ đảo SuperiorSkyblock2 nằm ở plugins/SuperiorSkyblock2/schematics. Hai mẫu WorldEdit là dao.schem và dao1.schem.
+Bản công khai đã kiểm tra tệp ZIP và cấu hình hướng dẫn. Chưa kiểm thử đăng nhập thực tế.
