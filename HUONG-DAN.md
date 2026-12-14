@@ -7,10 +7,11 @@ Tài liệu này tổng hợp toàn bộ cấu trúc máy chủ **OMNI SKYBLOCK 
 ## 1. Tổng Quan và Khởi Chạy Nhanh
 
 - **Nhân máy chủ**: Purpur 1.21.11 (DataVersion 4671).
-- **Phiên bản Java bắt buộc**: OpenJDK 25 (`/usr/lib/jvm/java-25-openjdk-amd64`).
+- **Phiên bản Java hỗ trợ**: OpenJDK 21 hoặc OpenJDK 25 (tương thích mặc định với Pterodactyl `java_21` và VPS Linux/Windows).
+- **Thư viện offline**: Đóng gói sẵn toàn bộ thư viện Maven của plugin (`libraries/`: SQLite JDBC, MySQL Connector, HikariCP, H2, Nashorn, FastUtil) và `plugins/LuckPerms/libs/` để khởi động không bị lỗi tải thư viện khi mạng hạn chế.
 - **Kết quả kiểm thử thực tế**:
-  - Thời gian khởi động đạt `Done`: ~35.5 giây.
-  - **51/51 plugin bật xanh** (5 Paper + 46 Bukkit), **0 plugin tắt sớm**, **0 dòng ERROR**, **0 cảnh báo skill MythicLib**, **TPS ổn định 20.0**.
+  - **51/51 plugin bật xanh** (5 Paper + 46 Bukkit) trên cả **Java 21** và **Java 25**, **0 plugin tắt sớm**, **0 dòng ERROR**, **0 cảnh báo skill MythicLib**, **TPS ổn định 20.0**.
+  - Kiểm thử chế độ mở rộng đủ 39 plugin Omni (cài thêm MMOItems/MythicMobs/Nexo/ModelEngine/AE): **65/65 plugin bật xanh**.
   - **0 mã độc**: đã kiểm tra 100% bytecode `.class` trên tất cả tệp `.jar` trong `plugins/`, `optional/` và `optional-network-mysql/`.
 
 ### Lệnh khởi chạy
@@ -20,10 +21,10 @@ chmod +x start.sh
 MEM_MIN=4G MEM_MAX=8G ./start.sh
 ```
 
-Hoặc chạy trực tiếp:
+Trên Windows chạy `start.bat`, hoặc chạy trực tiếp trên Pterodactyl:
 
 ```bash
-java -Xms4G -Xmx8G -XX:+UseG1GC -Dfile.encoding=UTF-8 -jar server.jar --nogui
+java -Xms4G -Xmx8G -XX:+UseG1GC -Dorg.sqlite.tmpdir=./cache/sqlite-tmp -Dfile.encoding=UTF-8 -jar server.jar --nogui
 ```
 
 ---
@@ -112,3 +113,12 @@ java -Xms4G -Xmx8G -XX:+UseG1GC -Dfile.encoding=UTF-8 -jar server.jar --nogui
 - 4 mẫu đảo SuperiorSkyblock2 nằm trong `plugins/SuperiorSkyblock2/schematics/` (có thể xem trước 3D trực tiếp tại `islands.html`).
 - 2 mẫu đảo WorldEdit nằm trong `plugins/FastAsyncWorldEdit/schematics/` (`dao.schem`, `dao1.schem`).
 - 8 thế giới đã làm sạch playerdata và vá NBT: `world`, `spawn`, `lobby`, `Dungeon`, `Dungeon1`, `SkyRootIsland`, `saly`, `test`.
+
+---
+
+## 5. Xử Lý Sự Cố Thường Gặp (Troubleshooting)
+
+1. **Giải nén vào thư mục trống**: Không giải nén đè lên thư mục máy chủ cũ vì tệp JAR cũ còn sót sẽ xung đột lớp với bản Omni. Nếu chạy bằng `./start.sh`, script tự động di chuyển plugin cũ trùng lặp sang `plugins/_legacy_disabled/`.
+2. **Plugin trong `optional/` hiện màu đỏ**: 8 plugin trong `optional/` yêu cầu cài sẵn `MMOItems` và `MythicMobs` bản quyền trong `plugins/`. Không copy 8 file JAR này vào `plugins/` nếu chưa cài 2 plugin trên.
+3. **Phiên bản Java và nhân máy chủ**: Luôn khởi chạy bằng nhân `server.jar` (Purpur 1.21.11) kèm **OpenJDK 21 hoặc OpenJDK 25**. Nếu host Docker/Pterodactyl gắn `/tmp` ở chế độ `noexec`, dùng tham số `-Dorg.sqlite.tmpdir=./cache/sqlite-tmp` để SQLite của `OmniPlatform` hoạt động ổn định.
+4. **Cấu hình mặc định nhúng sẵn trong JAR**: Toàn bộ cấu hình chuẩn Skyblock (SQLite cho `OmniPlatform`, Vault cho `OmniStorage`, `settings/pack.yml` cho `OmniTexel`, bảo vệ Spawn cho `OmniSpawnEggGuard`) đã được nhúng thẳng vào bên trong từng tệp `.jar`, đảm bảo không bị lỗi khi tạo mới thư mục cấu hình.

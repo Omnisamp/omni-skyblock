@@ -4,20 +4,25 @@ OMNI SKYBLOCK 1.21.11 - TÀI LIỆU ĐỌC TRƯỚC KHI KHỞI CHẠY
 
 1. THÔNG TIN PHIÊN BẢN
 - Thương hiệu : OMNI SKYBLOCK (omnisamp.gg)
-- Nhân máy chủ: Purpur 1.21.11 (Java 25 bắt buộc do FancyHolograms/FancyNpcs/TAB/zMenu)
-- Kiểm thử    : 51/51 plugin bật xanh, 0 lỗi ERROR, 0 cảnh báo skill, 20.0 TPS
+- Nhân máy chủ: Purpur 1.21.11 (Tương thích đầy đủ OpenJDK 21 và OpenJDK 25)
+- Kiểm thử    : 51/51 plugin bật xanh trên cả Java 21 và Java 25, 0 lỗi ERROR,
+                0 cảnh báo skill, 0 lỗi thiếu thư viện Maven, 20.0 TPS
+- Thư viện    : Đóng gói sẵn thư viện Maven offline (SQLite, HikariCP, Nashorn,
+                H2, MySQL, FastUtil) và LuckPerms/libs để khởi chạy ổn định trên
+                Pterodactyl / VPS kể cả khi mạng hạn chế tải Maven Central
 - Bản đồ      : 8 thế giới đã sửa lỗi NBT DragonFight (world, spawn, lobby,
                 Dungeon, Dungeon1, SkyRootIsland, saly, test) + 4 mẫu đảo
                 SuperiorSkyblock2 + 2 schematic đảo WorldEdit (dao.schem, dao1.schem)
 
 2. HƯỚNG DẪN KHỞI CHẠY NHANH (3 BƯỚC)
-Bước 1: Cài đặt OpenJDK 25 trên Linux hoặc Windows.
-Bước 2: Giải nén OmniSkyblock-1.21.11.zip vào thư mục trống.
-        (Lần chạy đầu tiên Purpur sẽ tải thư viện Mojang/Maven).
+Bước 1: Cài đặt OpenJDK 21 hoặc OpenJDK 25 trên Linux hoặc Windows.
+Bước 2: Giải nén OmniSkyblock-1.21.11.zip vào THƯ MỤC TRỐNG hoàn toàn.
+        KHÔNG giải nén đè lên thư mục máy chủ cũ còn file JAR cũ.
 Bước 3: Đọc Minecraft EULA (https://aka.ms/MinecraftEULA) và khởi chạy:
-        chmod +x start.sh
-        MEM_MIN=4G MEM_MAX=8G ./start.sh
-        (Hoặc: java -Xms4G -Xmx8G -jar server.jar --nogui)
+        Linux  : chmod +x start.sh && MEM_MIN=4G MEM_MAX=8G ./start.sh
+        Windows: start.bat
+        Trực tiếp / Pterodactyl:
+        java -Xms4G -Xmx8G -Dorg.sqlite.tmpdir=./cache/sqlite-tmp -jar server.jar --nogui
 
 3. DANH SÁCH PLUGIN TRONG GÓI
 - 30 plugin hệ sinh thái Omni hoạt động sẵn trong plugins/:
@@ -49,9 +54,18 @@ AdvancedEnchantments.
   cho cụm nhiều máy chủ). Điền thông tin MySQL trong
   plugins/OmniBattlePass/config.yml rồi chuyển JAR vào plugins/.
 
-5. LƯU Ý VẬN HÀNH
+5. LƯU Ý VẬN HÀNH VÀ XỬ LÝ SỰ CỐ THƯỜNG GẶP
 - Mặc định server.properties mở cổng 25565 (server-ip= để trống) và
   spigot.yml tắt bungeecord: false để vào thử ngay.
 - Khi chạy qua Velocity/BungeeCord, bật bungeecord hoặc Velocity forwarding
   và bảo vệ cổng backend bằng tường lửa.
+- Xử lý khi thấy plugin Omni màu đỏ trong /plugins:
+  1) Luôn giải nén vào thư mục trống. Không giải nén đè lên máy chủ cũ có
+     file plugin cũ trùng tên lớp (start.sh tự dọn sang plugins/_legacy_disabled/).
+  2) Chỉ chuyển 8 file JAR trong optional/ vào plugins/ SAU KHI đã cài
+     MMOItems và MythicMobs bản quyền. Chuyển vào khi thiếu 2 plugin này sẽ
+     làm 8 plugin Omni trong optional/ báo đỏ trong /plugins.
+  3) Luôn dùng nhân Purpur/Paper 1.21.11 (file server.jar đính kèm) và
+     Java 21 hoặc Java 25. Trên Docker/Pterodactyl chặn quyền chạy ở /tmp,
+     thêm cờ -Dorg.sqlite.tmpdir=./cache/sqlite-tmp vào lệnh khởi chạy Java.
 - Xem chi tiết đầy đủ tại file HUONG-DAN.md.
