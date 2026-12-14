@@ -1,57 +1,57 @@
 ========================================================================
-OMNI SKYBLOCK 1.21.11 - TAI LIEU DOC TRUOC KHI KHOI CHAY
+OMNI SKYBLOCK 1.21.11 - TÀI LIỆU ĐỌC TRƯỚC KHI KHỞI CHẠY
 ========================================================================
 
-1. THONG TIN PHIEN BAN
-- Thuong hieu : OMNI SKYBLOCK (omnisamp.gg)
-- Nhan may chu: Purpur 1.21.11 (Java 25 bat buoc do FancyHolograms/FancyNpcs/TAB/zMenu)
-- Kiem thu    : 51/51 plugin bat xanh, 0 loi ERROR, 0 canh bao skill, 20.0 TPS
-- Ban do      : 8 the gioi da sua loi NBT DragonFight (world, spawn, lobby,
-                Dungeon, Dungeon1, SkyRootIsland, saly, test) + 4 mau dao
-                SuperiorSkyblock2 + 2 schematic dao WorldEdit (dao.schem, dao1.schem)
+1. THÔNG TIN PHIÊN BẢN
+- Thương hiệu : OMNI SKYBLOCK (omnisamp.gg)
+- Nhân máy chủ: Purpur 1.21.11 (Java 25 bắt buộc do FancyHolograms/FancyNpcs/TAB/zMenu)
+- Kiểm thử    : 51/51 plugin bật xanh, 0 lỗi ERROR, 0 cảnh báo skill, 20.0 TPS
+- Bản đồ      : 8 thế giới đã sửa lỗi NBT DragonFight (world, spawn, lobby,
+                Dungeon, Dungeon1, SkyRootIsland, saly, test) + 4 mẫu đảo
+                SuperiorSkyblock2 + 2 schematic đảo WorldEdit (dao.schem, dao1.schem)
 
-2. HUONG DAN KHOI CHAY NHANH (3 BUOC)
-Buoc 1: Cai dat OpenJDK 25 tren Linux hoac Windows.
-Buoc 2: Giai nen OmniSkyblock-1.21.11.zip vao thu muc trong.
-        (Lan chay dau tien Purpur se tai thu vien Mojang/Maven).
-Buoc 3: Doc Minecraft EULA (https://aka.ms/MinecraftEULA) va khoi chay:
+2. HƯỚNG DẪN KHỞI CHẠY NHANH (3 BƯỚC)
+Bước 1: Cài đặt OpenJDK 25 trên Linux hoặc Windows.
+Bước 2: Giải nén OmniSkyblock-1.21.11.zip vào thư mục trống.
+        (Lần chạy đầu tiên Purpur sẽ tải thư viện Mojang/Maven).
+Bước 3: Đọc Minecraft EULA (https://aka.ms/MinecraftEULA) và khởi chạy:
         chmod +x start.sh
         MEM_MIN=4G MEM_MAX=8G ./start.sh
-        (Hoac: java -Xms4G -Xmx8G -jar server.jar --nogui)
+        (Hoặc: java -Xms4G -Xmx8G -jar server.jar --nogui)
 
-3. DANH SACH PLUGIN TRONG GOI
-- 30 plugin he sinh thai Omni hoat dong san trong plugins/:
+3. DANH SÁCH PLUGIN TRONG GÓI
+- 30 plugin hệ sinh thái Omni hoạt động sẵn trong plugins/:
   OmniPlatform, OmniIsland, OmniStorage, OmniOregen, OmniSkills, OmniQuests,
   OmniGarden, OmniPets, OmniCosmetics, OmniCrates, OmniOrder, OmniAuctions,
   OmniKits, OmniBooster, OmniSuperAFK, OmniHideName, OmniDMGIndicator,
   OmniBuilderWand, OmniAutoEvents, OmniFunnel, OmniPackMenu,
   OmniPrettyEnchants, OmniSpawnEggGuard, OmniSpawnRespawn, OmniBoard,
   OmniTextEngine, OmniTexel, OmniTutorial, OmniStore, OmniDonateCore.
-- 21 plugin ben thu ba mien phi da xac thuc sach 100%:
+- 21 plugin bên thứ ba miễn phí đã xác thực sạch 100%:
   BKCommonLib, EssentialsX 2.22.0, FancyHolograms, FancyNpcs,
-  FastAsyncWorldEdit 2.16.3, LuckPerms 5.5.93 (17 nhom rank san),
+  FastAsyncWorldEdit 2.16.3, LuckPerms 5.5.93 (17 nhóm rank sẵn),
   My_Worlds, MythicLib, nightcore, packetevents, PlaceholderAPI 2.12.3,
   PlayerPoints, ProtocolLib, SuperiorSkyblock2, TAB, TargetTracker,
   Vault 1.7.3, ViaBackwards, ViaVersion, WorldGuard 7.0.13, zMenu.
 
-4. PLUGIN TUY CHON (optional/ va optional-network-mysql/)
-De tuan thu phan phoi sach (Clean-Room), goi nay KHONG dinh kem file .jar
-cua 5 plugin tra phi ben thu ba: MMOItems, MythicMobs, Nexo, ModelEngine,
+4. PLUGIN TÙY CHỌN (optional/ và optional-network-mysql/)
+Để tuân thủ phân phối sạch (Clean-Room), gói này KHÔNG đính kèm file .jar
+của 5 plugin trả phí bên thứ ba: MMOItems, MythicMobs, Nexo, ModelEngine,
 AdvancedEnchantments.
-- Thu muc optional/ chua 8 plugin Omni phoi hop voi MMOItems/MythicMobs:
+- Thư mục optional/ chứa 8 plugin Omni phối hợp với MMOItems/MythicMobs:
   OmniDungeon206, OmniForge, OmniLeaderMobs, OmniMMOUpgrade,
   OmniRecombobulator, OmniStages, OmniTooltips, OmniCraftUpgrade
-  va thu muc optional/MythicLib-skills/.
-  Khi da cai dat file .jar ban quyen cua MMOItems va MythicMobs, tat server,
-  copy cac file .jar trong optional/ vao plugins/ va copy thu muc
-  optional/MythicLib-skills/*.yml vao plugins/MythicLib/skill/.
-- Thu muc optional-network-mysql/ chua OmniBattlePass.jar (yeu cau MySQL
-  cho cum nhieu may chu). Dien thong tin MySQL trong
-  plugins/OmniBattlePass/config.yml roi chuyen JAR vao plugins/.
+  và thư mục optional/MythicLib-skills/.
+  Khi đã cài đặt file .jar bản quyền của MMOItems và MythicMobs, tắt server,
+  copy các file .jar trong optional/ vào plugins/ và copy thư mục
+  optional/MythicLib-skills/*.yml vào plugins/MythicLib/skill/.
+- Thư mục optional-network-mysql/ chứa OmniBattlePass.jar (yêu cầu MySQL
+  cho cụm nhiều máy chủ). Điền thông tin MySQL trong
+  plugins/OmniBattlePass/config.yml rồi chuyển JAR vào plugins/.
 
-5. LUU Y VAN HANH
-- Mac dinh server.properties mo cong 25565 (server-ip= de trong) va
-  spigot.yml tat bungeecord: false de vao thu ngay.
-- Khi chay qua Velocity/BungeeCord, bat bungeecord hoac Velocity forwarding
-  va bao ve cong backend bang tuong lua.
-- Xem chi tiet day du tai file HUONG-DAN.md.
+5. LƯU Ý VẬN HÀNH
+- Mặc định server.properties mở cổng 25565 (server-ip= để trống) và
+  spigot.yml tắt bungeecord: false để vào thử ngay.
+- Khi chạy qua Velocity/BungeeCord, bật bungeecord hoặc Velocity forwarding
+  và bảo vệ cổng backend bằng tường lửa.
+- Xem chi tiết đầy đủ tại file HUONG-DAN.md.
